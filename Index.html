@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JARVIS V1</title>
+</head>
+<body>
+  <h1>JARVIS</h1>
+  <p>Your AI assistant is starting up.</p>
+
+  <input type="text" id="message" placeholder="Talk to JARVIS...">
+  <button onclick="sendMessage()">Send</button>
+
+  <p id="response"></p>
+
+  <script>
+    function sendMessage() {
+      const message = document.getElementById("message").value;
+      const response = document.getElementById("response");
+
+      if (message.trim() === "") {
+        response.textContent = "Please enter a message.";
+        return;
+      }
+
+      response.textContent = "JARVIS received: " + message;
+    }
+  </script>
+</body>
+</html>
