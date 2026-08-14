@@ -4,28 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JARVIS V1</title>
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <h1>JARVIS</h1>
-  <p>Your AI assistant is starting up.</p>
 
-  <input type="text" id="message" placeholder="Talk to JARVIS...">
-  <button onclick="sendMessage()">Send</button>
+  <div class="jarvis">
 
-  <p id="response"></p>
+    <h1>JARVIS</h1>
+
+    <p class="subtitle">Your personal AI assistant</p>
+
+    <div class="chat" id="chat">
+      <p>JARVIS: Online. How can I help?</p>
+    </div>
+
+    <div class="input-area">
+      <input
+        type="text"
+        id="message"
+        placeholder="Talk to JARVIS..."
+      >
+
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <p class="status">● JARVIS Online</p>
+
+  </div>
 
   <script>
     function sendMessage() {
-      const message = document.getElementById("message").value;
-      const response = document.getElementById("response");
+      const input = document.getElementById("message");
+      const chat = document.getElementById("chat");
 
-      if (message.trim() === "") {
-        response.textContent = "Please enter a message.";
+      const message = input.value.trim();
+
+      if (message === "") {
         return;
       }
 
-      response.textContent = "JARVIS received: " + message;
+      chat.innerHTML += "<p><strong>You:</strong> " + message + "</p>";
+      chat.innerHTML += "<p><strong>JARVIS:</strong> I received your message.</p>";
+
+      input.value = "";
     }
   </script>
+
 </body>
 </html>
